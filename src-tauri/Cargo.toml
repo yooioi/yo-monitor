@@ -1,0 +1,19 @@
+[package]
+name = "desktop-monitor"
+version = "0.1.0"
+description = "简约桌面性能监控（Rust + Tauri）"
+edition = "2021"
+
+[lib]
+name = "desktop_monitor_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 系统信息采集：CPU / 内存 / 进程 / 网络 / 磁盘 / 温度传感器
+sysinfo = "0.33"
