@@ -1,1 +1,59 @@
-{"$schema":"https://schema.tauri.app/config/2","app":{"security":{"csp":null},"windows":[{"alwaysOnTop":true,"decorations":false,"dragDropEnabled":false,"height":604,"label":"main","resizable":false,"shadow":false,"skipTaskbar":true,"title":"实时性能监控","transparent":true,"width":400}],"withGlobalTauri":true},"build":{"frontendDist":"../src"},"bundle":{"active":true,"icon":["icons/32x32.png","icons/128x128.png","icons/128x128@2x.png","icons/icon.icns","icons/icon.ico"],"targets":"all"},"identifier":"com.kary.desktop-monitor","productName":"Desktop Monitor","version":"0.1.0"}
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "security": {
+      "csp": null
+    },
+    "windows": [
+      {
+        "alwaysOnTop": false,
+        "decorations": false,
+        "dragDropEnabled": false,
+        "height": 604,
+        "label": "main",
+        "resizable": false,
+        "shadow": false,
+        "skipTaskbar": true,
+        "title": "yo-monitor",
+        "transparent": true,
+        "width": 400
+      },
+      {
+        "alwaysOnTop": false,
+        "decorations": false,
+        "dragDropEnabled": false,
+        "height": 44,
+        "label": "mini",
+        "alwaysOnBottom": true,
+        "resizable": false,
+        "shadow": false,
+        "skipTaskbar": true,
+        "title": "yo-monitor · 悬浮条",
+        "transparent": true,
+        "width": 352,
+        "visible": false,
+        "focus": false
+      }
+    ],
+    "withGlobalTauri": true
+  },
+  "build": {
+    "frontendDist": "../src"
+  },
+  "bundle": {
+    "publisher": "Yooioi",
+    "active": true,
+    "resources": ["resources/yo-monitor-collector.exe"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "targets": "all"
+  },
+  "identifier": "com.kary.desktop-monitor",
+  "productName": "yo-monitor",
+  "version": "1.0.0"
+}

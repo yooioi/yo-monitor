@@ -1,19 +1,33 @@
 [package]
-name = "desktop-monitor"
-version = "0.1.0"
+name = "yo-monitor"
+version = "1.0.0"
 description = "简约桌面性能监控（Rust + Tauri）"
+authors = ["Yooioi"]
 edition = "2021"
 
 [lib]
-name = "desktop_monitor_lib"
+name = "yo_monitor_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
+sha2 = '0.11'
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+sha2 = '0.11'
+tauri = { version = "2", features = ["tray-icon"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # 系统信息采集：CPU / 内存 / 进程 / 网络 / 磁盘 / 温度传感器
 sysinfo = "0.33"
+
+# Windows 性能计数器（PDH）+ ETW 单进程网络流量，见 src/perf.rs
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = ["Win32_System_Performance", "Win32_Foundation"] }
+ferrisetw = "1.2"
+
+wmi = "0.15"
+nvml-wrapper = "0.11"
+windows-sys = { version = "0.61", features = ["Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_System_SystemInformation", "Win32_System_Ioctl", "Win32_System_IO", "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell"] }
+winreg = "0.56"
+tauri-plugin-single-instance = "2"

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yo-monitor</title>
+    <link rel="stylesheet" href="tray.css">
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+      <symbol id="bar" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 11v2m4-3v4m4-3v2"/></symbol>
+      <symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+      <symbol id="power" viewBox="0 0 24 24"><path d="M12 3v9M7 5.5a9 9 0 1 0 10 0"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+      <symbol id="palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.5 1.5 0 0 1 .8-2.8h2.7A3.5 3.5 0 0 0 21 11c0-4.4-4-8-9-8Z"/><path d="M7.5 11h.1m2.9-4h.1m4 .5h.1m3.3 3h.1"/></symbol>
+      <symbol id="exit" viewBox="0 0 24 24"><path d="M11 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h6m2-4 4-4-4-4m-5 4h13"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    </svg>
+    <div class="tray-panel" id="tray-root" role="menu" aria-label="托盘菜单" tabindex="-1">
+      <button type="button" role="menuitem" data-action="open"><svg><use href="#monitor"/></svg><span>显示主窗口</span></button>
+      <button type="button" role="menuitem" data-action="mini"><svg><use href="#bar"/></svg><span>显示悬浮条</span></button>
+      <button type="button" id="language-trigger" role="menuitem" data-submenu="language" aria-haspopup="menu" aria-controls="language-menu" aria-expanded="false"><svg><use href="#globe"/></svg><span>语言</span><svg class="caret"><use href="#arrow"/></svg></button>
+      <button type="button" id="theme-trigger" role="menuitem" data-submenu="theme" aria-haspopup="menu" aria-controls="theme-menu" aria-expanded="false"><svg><use href="#palette"/></svg><span>主题</span><svg class="caret"><use href="#arrow"/></svg></button>
+      <button type="button" id="startup-trigger" role="menuitem" data-submenu="startup" aria-haspopup="menu" aria-controls="startup-menu" aria-expanded="false"><svg><use href="#power"/></svg><span>开机启动</span><svg class="caret"><use href="#arrow"/></svg></button>
+      <button type="button" id="settings-trigger" role="menuitem" data-submenu="settings" aria-haspopup="menu" aria-controls="settings-menu" aria-expanded="false"><svg><use href="#settings"/></svg><span>设置</span><svg class="caret"><use href="#arrow"/></svg></button>
+      <div class="divider" role="separator"></div>
+      <button type="button" role="menuitem" data-action="quit"><svg><use href="#exit"/></svg><span>退出</span></button>
+    </div>
+    <div class="tray-panel submenu" id="language-menu" role="menu" aria-labelledby="language-trigger" hidden>
+      <button type="button" role="menuitem" class="submenu-back" hidden><svg><use href="#arrow"/></svg><span>返回</span></button>
+      <button type="button" role="menuitemradio" data-action="language" data-value="zh" aria-checked="false"><svg class="check"><use href="#check"/></svg><span lang="zh-CN">简体中文</span></button>
+      <button type="button" role="menuitemradio" data-action="language" data-value="en" aria-checked="false"><svg class="check"><use href="#check"/></svg><span lang="en">English</span></button>
+    </div>
+    <div class="tray-panel submenu" id="theme-menu" role="menu" aria-labelledby="theme-trigger" hidden>
+      <button type="button" role="menuitem" class="submenu-back" hidden><svg><use href="#arrow"/></svg><span>返回</span></button>
+      <button type="button" role="menuitemradio" data-action="theme" data-value="system" aria-checked="false"><svg class="check"><use href="#check"/></svg><span>跟随系统</span></button>
+      <button type="button" role="menuitemradio" data-action="theme" data-value="light" aria-checked="false"><svg class="check"><use href="#check"/></svg><span>浅色模式</span></button>
+      <button type="button" role="menuitemradio" data-action="theme" data-value="dark" aria-checked="false"><svg class="check"><use href="#check"/></svg><span>深色模式</span></button>
+    </div>
+    <div class="tray-panel submenu" id="startup-menu" role="menu" aria-labelledby="startup-trigger" hidden>
+      <button type="button" role="menuitem" class="submenu-back" hidden><svg><use href="#arrow"/></svg><span>返回</span></button>
+      <button type="button" role="menuitemradio" data-action="startup" data-value="off" aria-checked="false"><svg class="check"><use href="#check"/></svg><span>不开启</span></button>
+      <button type="button" role="menuitemradio" data-action="startup" data-value="normal" aria-checked="false"><svg class="check"><use href="#check"/></svg><span>正常启动</span></button>
+      <button type="button" role="menuitemradio" data-action="startup" data-value="silent" aria-checked="false"><svg class="check"><use href="#check"/></svg><span>静默启动</span></button>
+    </div>
+    <div class="tray-panel submenu" id="settings-menu" role="menu" aria-labelledby="settings-trigger" hidden>
+      <button type="button" role="menuitem" class="submenu-back" hidden><svg><use href="#arrow"/></svg><span>返回</span></button>
+      <button type="button" id="pin" role="menuitemcheckbox" aria-checked="false"><svg class="check"><use href="#check"/></svg><span>一直显示在前面</span></button>
+      <div class="divider" role="separator"></div>
+      <label for="opacity"><span>透明度</span><output id="opacity-value"></output></label>
+      <input id="opacity" type="range" min="0" max="100" step="1" value="0">
+    </div>
+    <p id="tray-error" role="alert" hidden></p>
+    <script src="preferences.js"></script>
+    <script src="tray.js"></script>
+  </body>
+</html>

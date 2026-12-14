@@ -1,1 +1,15 @@
-{"devDependencies":{"@tauri-apps/cli":"^2"},"name":"desktop-monitor","private":true,"scripts":{"build":"tauri build","dev":"tauri dev","tauri":"tauri"},"version":"0.1.0"}
+{
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  },
+  "name": "yo-monitor",
+  "private": true,
+  "scripts": {
+    "build": "tauri build",
+    "dev": "tauri dev",
+    "tauri": "tauri",
+    "portable": "powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/portable.ps1"
+  },
+  "version": "1.0.0",
+  "author": "Yooioi"
+}

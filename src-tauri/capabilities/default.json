@@ -1,1 +1,19 @@
-{"$schema":"../gen/schemas/desktop-schema.json","description":"主窗口权限：拖拽、展开/收起时调整窗口大小、关闭","identifier":"default","permissions":["core:default","core:window:allow-start-dragging","core:window:allow-set-size","core:window:allow-close","core:window:allow-set-always-on-top"],"windows":["main"]}
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "description": "主窗口权限：拖拽、关闭（含关闭确认的事件监听）",
+  "identifier": "default",
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-size",
+    "core:window:allow-close",
+    "core:window:allow-set-always-on-top",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ],
+  "windows": [
+    "main",
+    "mini",
+    "tray-menu"
+  ]
+}

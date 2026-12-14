@@ -1,7 +1,50 @@
+# Dependencies and local builds
+/node_modules/
+/dist/
 /target/
 /src-tauri/target/
 /src-tauri/gen/schemas/
-/node_modules/
-/dist/
-/.cache/
+/collector/bin/
+/collector/obj/
 /release/
+/.cache/
+
+# Generated Tauri helper and local packaging artifacts
+/src-tauri/resources/*.exe
+/yo-monitor.exe
+/yo-monitor-*-win-x64.zip
+*.pdb
+*.dmp
+
+# Private production files. Only the finished film belongs at the root.
+/promo/
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local settings, credentials and signing material
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+*.jks
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/settings.json
+.vscode/*.local.json
+
+# Editor, system and diagnostic files
+*.log
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
