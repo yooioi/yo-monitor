@@ -27,7 +27,7 @@ $zip = [IO.Compression.ZipFile]::Open($tmp, 'Create')
 try {
     foreach ($entry in $files.GetEnumerator()) {
         $path = (Resolve-Path -LiteralPath $entry.Value).Path
-        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $path, $entry.Key) | Out-Null
+        [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $path, "yo-monitor/$($entry.Key)") | Out-Null
     }
 } finally { $zip.Dispose() }
 Move-Item -LiteralPath $tmp -Destination $out -Force
